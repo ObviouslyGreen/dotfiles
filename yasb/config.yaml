@@ -9,10 +9,9 @@ bars:
     class_name: "yasb-bar"
     alignment:
       position: "top"
-      center: false
+      align: "center"
     blur_effect:
       enabled: true
-      acrylic: false
       dark_mode: false
       round_corners: false
       border_color: None
@@ -78,7 +77,7 @@ widgets:
         border_color: "System"
         alignment: "center"
         direction: "down"
-        distance: 12
+        offset_top: 12
 
   cpu:
     type: "yasb.cpu.CpuWidget"
@@ -125,7 +124,7 @@ widgets:
     options:
       label: "<span>{icon}</span> {temp}"
       label_alt: "{location}: Min {min_temp}, Max {max_temp}, Humidity {humidity}"
-      api_key: "3bf4cf9a7c3f40d6b31174128242807"
+      api_key: "env" # reads the YASB_WEATHER_API_KEY environment variable
       update_interval: 600 # Update interval in seconds, Min 600 seconds
       hide_decimal: true
       units: "imperial"
@@ -154,13 +153,13 @@ widgets:
         border_color: "None"
         alignment: "right"
         icon_size: 64
-        show_hourly_forecast: true
-        time_format: "24h"
+        show_hourly_forecast: false # YASB 2.0.9 draws hourly labels off the chart when scrolled
+        time_format: "12h"
         hourly_point_spacing: 76
         hourly_icon_size: 32
         icon_smoothing: true
         temp_line_width: 2
-        current_line_color: "#8EAEE8"
+        current_line_color: "#7fbbb3"
         current_line_width: 2
         current_line_style: "dot"
         weather_animation:
