@@ -1,6 +1,5 @@
 host github.com
     User git
-    IdentityFile ~/.ssh/id_rsa
     IgnoreUnknown UseKeychain
     AddKeysToAgent yes
     UseKeychain yes

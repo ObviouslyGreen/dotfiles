@@ -11,6 +11,7 @@ fi
 pathadd /opt/homebrew/bin
 pathadd /usr/local/opt/tcl-tk/bin
 pathadd $HOME/.local/bin
+pathadd $HOME/.local/go/bin
 pathadd /opt/X11/bin
 
 # Set CLICOLOR if you want Ansi Colors in iTerm2
@@ -70,13 +71,20 @@ alias agfzf='ag --nobreak --nonumbers --noheading . | fzf'
 # init pyenv
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init - zsh)"
-eval "$(pyenv virtualenv-init -)"
+if command -v pyenv >/dev/null 2>&1; then
+    eval "$(pyenv init - zsh)"
+    command -v pyenv-virtualenv-init >/dev/null 2>&1 && eval "$(pyenv virtualenv-init -)"
+fi
 
 export GPG_TTY=$(tty)
 
 
-eval $(/opt/homebrew/bin/brew shellenv)
+[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# WSL: open URLs in the Windows browser
+if [[ -n "$WSL_DISTRO_NAME" ]] && command -v wslview >/dev/null 2>&1; then
+    export BROWSER=wslview
+fi
 
 # Created by `pipx` on 2025-03-06 17:41:21
 export PATH="$PATH:$HOME/.local/bin"

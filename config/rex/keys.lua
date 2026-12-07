@@ -1,10 +1,15 @@
--- PANE FOCUS (WezTerm: CMD+hjkl)
+-- Windows reserves most Win-key combos (Win+L locks, Win+H dictates), so the
+-- macOS cmd bindings use alt there. package.config starts with the OS path separator.
+local IS_WINDOWS = package.config:sub(1, 1) == "\\"
+local MOD = IS_WINDOWS and "alt" or "cmd"
+
+-- PANE FOCUS (WezTerm: CMD+hjkl; ALT+hjkl on Windows)
 -- cmd+k replaces Rex's default session picker; it moves to ctrl+a>shift+k.
 -- cmd+h may still be taken by macOS "Hide Rex Beta"; alt+cmd+arrows is Rex's default focus.
-rex.bind("cmd+h", "pane.focus", { direction = "left" })
-rex.bind("cmd+l", "pane.focus", { direction = "right" })
-rex.bind("cmd+k", "pane.focus", { direction = "up" })
-rex.bind("cmd+j", "pane.focus", { direction = "down" })
+rex.bind(MOD .. "+h", "pane.focus", { direction = "left" })
+rex.bind(MOD .. "+l", "pane.focus", { direction = "right" })
+rex.bind(MOD .. "+k", "pane.focus", { direction = "up" })
+rex.bind(MOD .. "+j", "pane.focus", { direction = "down" })
 
 -- LEADER (WezTerm: CTRL+a). Rex sequences have no timeout; Escape cancels.
 local LEADER = "ctrl+a"
@@ -35,6 +40,9 @@ rex.bind("resize/enter", "client.mode.exit")
 -- iTerm2 natural text editing
 rex.bind("alt+left", "pane.send_key", { key = "alt+b" })
 rex.bind("alt+right", "pane.send_key", { key = "alt+f" })
-rex.bind("cmd+left", "pane.send_key", { key = "ctrl+a" })
-rex.bind("cmd+right", "pane.send_key", { key = "ctrl+e" })
-rex.bind("cmd+backspace", "pane.send_key", { key = "ctrl+u" })
+-- macOS only: Windows already has Home, End, and ctrl+backspace for these.
+if not IS_WINDOWS then
+  rex.bind("cmd+left", "pane.send_key", { key = "ctrl+a" })
+  rex.bind("cmd+right", "pane.send_key", { key = "ctrl+e" })
+  rex.bind("cmd+backspace", "pane.send_key", { key = "ctrl+u" })
+end

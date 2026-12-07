@@ -9,7 +9,7 @@
 [url "git@github.com:"]
 	insteadOf = https://github.com/
 [core]
-	excludesfile = /Users/shibo/.gitignore_global
+	excludesfile = ~/.gitignore_global
 [commit]
 	gpgsign = true
 [gpg]
@@ -41,3 +41,7 @@
 	dark = true
 [merge]
 	conflictStyle = zdiff3
+# Per-machine overrides (signing key, credential helper). Not in the repo;
+# setup.sh creates an empty one. Must stay last so it wins.
+[include]
+	path = ~/.gitconfig.local

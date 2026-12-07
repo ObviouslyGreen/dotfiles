@@ -128,6 +128,7 @@ widgets:
       api_key: "3bf4cf9a7c3f40d6b31174128242807"
       update_interval: 600 # Update interval in seconds, Min 600 seconds
       hide_decimal: true
+      units: "imperial"
       location: "USA San Diego 92116"
       callbacks:
         on_left: "toggle_card"
@@ -140,8 +141,8 @@ widgets:
         cloudyNight: "\ue311"
         rainyDay: "\udb81\ude7e"
         rainyNight: "\udb81\ude7e"
-        snowyIcyDay: "\udb81\udd98"
-        snowyIcyNight: "\udb81\udd98"
+        snowyDay: "\udb81\udd98"
+        snowyNight: "\udb81\udd98"
         blizzardDay: "\uebaa"
         default: "\uebaa"
         # https://www.weatherapi.com/docs/
@@ -198,14 +199,14 @@ widgets:
       app_list:
         - {
             icon: "\uf489",
-            launch: "C:\\Program Files\\WezTerm\\wezterm-gui.exe",
+            launch: "C:\\Users\\Shibo\\AppData\\Local\\Superlogical\\Rex\\rex.exe",
           }
         - { icon: "\uf413", launch: "explorer c:\\Users\\Shibo" }
         # - { icon: "\uf0a2", launch: "notification_center" }
         # - { icon: "\ueb51", launch: "quick_settings" }
         - {
             icon: "\udb81\udd9f",
-            launch: "C:\\Program Files (x86)\\BraveSoftware\\Brave-Browser\\Application\\brave.exe",
+            launch: "C:\\Program Files\\Zen Browser\\zen.exe",
           }
         - {
             icon: "\uf1ff",
