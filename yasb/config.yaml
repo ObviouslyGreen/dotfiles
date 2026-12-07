@@ -29,7 +29,7 @@ bars:
     widgets:
       left: ["win_button", "apps", "active_window"]
       center: ["clock", "taskbar"]
-      right: ["cava", "media", "weather", "systeminfo-grouper", "power_menu"]
+      right: ["cava", "media", "claude_usage", "open_meteo", "systeminfo-grouper", "power_menu"]
 widgets:
   media:
     type: "yasb.media.MediaWidget"
@@ -170,6 +170,93 @@ widgets:
           snow_effect_intensity: 1.0 # 0.01 - 10.0
           scale_with_chance: true
           enable_debug: false
+
+  # Trial replacement for "weather": no API key; pick the location with the
+  # search box the first time the card opens.
+  open_meteo:
+    type: "yasb.open_meteo.OpenMeteoWidget"
+    options:
+      label: "<span>{icon}</span> {temp}"
+      label_alt: "{location}: Min {min_temp}, Max {max_temp}, Humidity {humidity}"
+      tooltip: true
+      update_interval: 600
+      hide_decimal: true
+      units: "imperial"
+      forecast_days: 7
+      callbacks:
+        on_left: "toggle_card"
+        on_middle: "do_nothing"
+        on_right: "toggle_label"
+      icons:
+        sunnyDay: "\ue30d"
+        clearNight: "\ue32b"
+        cloudyDay: "\ue312"
+        cloudyNight: "\ue311"
+        drizzleDay: "\udb81\ude7e"
+        drizzleNight: "\udb81\ude7e"
+        rainyDay: "\ue308"
+        rainyNight: "\ue333"
+        snowyDay: "\ue30a"
+        snowyNight: "\ue335"
+        foggyDay: "\ue303"
+        foggyNight: "\ue346"
+        thunderstormDay: "\ue30f"
+        thunderstormNight: "\ue338"
+        default: "\uebaa"
+      weather_card:
+        blur: true
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "None"
+        alignment: "right"
+        direction: "down"
+        icon_size: 48
+        show_hourly_forecast: true
+        time_format: "12h"
+        hourly_point_spacing: 76
+        hourly_icon_size: 24
+        icon_smoothing: true
+        temp_line_width: 2
+        current_line_color: "#7fbbb3"
+        current_line_width: 1
+        current_line_style: "dot"
+        weather_animation:
+          enabled: true
+          snow_overrides_rain: true
+          temp_line_animation_style: both
+          rain_effect_intensity: 1.0
+          snow_effect_intensity: 1.0
+          scale_with_chance: true
+
+  # Reads Claude Code's login from CLAUDE_CONFIG_DIR (the WSL ~/.claude, set
+  # as a Windows user environment variable), since Claude Code runs in WSL.
+  claude_usage:
+    type: "yasb.claude_usage.ClaudeUsageWidget"
+    options:
+      label: "Claude {five_hour}% · {five_hour_reset}{stale}"
+      label_alt: "Claude 7d {seven_day}% · {seven_day_reset}{stale}"
+      update_interval: 60
+      cache_ttl: 120
+      callbacks:
+        on_left: "toggle_menu"
+        on_middle: "refresh"
+        on_right: "toggle_label"
+      menu:
+        blur: true
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "None"
+        alignment: "right"
+        direction: "down"
+        offset_top: 6
+        offset_left: 0
+      token_history:
+        enabled: true
+        default_period: "today"
+        show_graph: true
+      status:
+        enabled: true
+        show_in_menu: true
 
   power_menu:
     type: "yasb.power_menu.PowerMenuWidget"

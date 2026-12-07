@@ -435,3 +435,318 @@
     font-weight: 600;
     font-size: 14px;
 }
+
+/* ==========================================================================
+   OPEN-METEO WEATHER (same look as .weather-widget)
+   ========================================================================== */
+
+.open-meteo-widget .icon {
+    margin: 0 4px 1px 0;
+    color: var(--text-dim);
+}
+
+.open-meteo-widget .icon.clearNight {
+    font-size: 22px;
+    color: var(--accent-cyan);
+    margin: 1px 2px 0px 0;
+}
+
+.open-meteo-widget .icon.sunnyDay,
+.open-meteo-widget .label.sunnyDay {
+    color: var(--accent-yellow);
+}
+
+/* ==========================================================================
+   CLAUDE USAGE (adapted from the YASB docs example, Everforest colors)
+   ========================================================================== */
+
+/* Bar */
+.claude-usage .icon {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 16px;
+    margin: 1px 4px 0 0;
+}
+.claude-usage .label {
+    padding: 0 2px;
+}
+.claude-usage .stale {
+    color: var(--accent-red);
+    margin-left: 4px;
+}
+.claude-usage .status { margin-right: 4px; }
+.claude-usage .status.none { color: var(--text-main); }
+.claude-usage .status.minor { color: var(--accent-yellow); }
+.claude-usage .status.major { color: #e69875; }
+.claude-usage .status.critical { color: var(--accent-red); }
+.claude-usage .status.unknown { color: rgba(255, 255, 255, 0.4); }
+
+/* Popup menu */
+.claude-usage-menu {
+    background-color: var(--bg-popup);
+    min-width: 300px;
+}
+.claude-usage-menu .header {
+    padding: 14px 16px 10px 16px;
+}
+.claude-usage-menu .header .text {
+    color: var(--text-white);
+    font-size: 15px;
+    font-weight: 600;
+}
+.claude-usage-menu .header .refresh,
+.claude-usage-menu .header .pin-btn {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 15px;
+    padding: 2px 4px;
+    margin-left: 4px;
+    border-radius: 4px;
+    transition: background-color 0.08s, color 0.08s;
+}
+.claude-usage-menu .header .pin-btn {
+    font-family: "Segoe Fluent Icons";
+}
+.claude-usage-menu .header .refresh:hover,
+.claude-usage-menu .header .pin-btn:hover {
+    color: var(--text-white);
+    background-color: rgba(255, 255, 255, 0.08);
+}
+.claude-usage-menu .header .pin-btn.pinned { color: var(--accent-cyan); }
+
+/* Optional status line (status.show_in_menu) */
+.claude-usage-menu .status-row {
+    padding: 0 16px 12px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.claude-usage-menu .status-row .dot { font-size: 10px; margin-right: 8px; }
+.claude-usage-menu .status-row .dot.none { color: var(--text-main); }
+.claude-usage-menu .status-row .dot.minor { color: var(--accent-yellow); }
+.claude-usage-menu .status-row .dot.major { color: #e69875; }
+.claude-usage-menu .status-row .dot.critical { color: var(--accent-red); }
+.claude-usage-menu .status-row .dot.unknown { color: rgba(255, 255, 255, 0.4); }
+.claude-usage-menu .status-row .status-text { color: rgba(255, 255, 255, 0.6); font-size: 12px; }
+
+/* 5-hour / 7-day sections, and any per-model weekly cap bar (e.g. Fable) - all share these rules.
+   A thin bottom border separates sections instead of a boxed background, and the last section
+   (Tokens when enabled, otherwise the last usage bar) drops it so it doesn't sit flush against
+   the popup's rounded bottom edge. */
+.claude-usage-menu .section {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.claude-usage-menu .section.tokens { border-bottom: none; }
+.claude-usage-menu .section .title {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 12px;
+    font-weight: 600;
+    padding-bottom: 8px;
+}
+.claude-usage-menu .progress {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+    min-height: 8px;
+    max-height: 8px;
+}
+.claude-usage-menu .progress .fill {
+    background-color: var(--accent-cyan);
+    border-radius: 4px;
+}
+.claude-usage-menu .progress.medium .fill { background-color: var(--accent-yellow); }
+.claude-usage-menu .progress.high .fill { background-color: var(--accent-red); }
+.claude-usage-menu .reset {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 12px;
+    padding-top: 8px;
+}
+.claude-usage-menu .percent {
+    color: var(--text-white);
+    font-size: 13px;
+    font-weight: 600;
+    padding-top: 8px;
+}
+.claude-usage-menu .percent.medium { color: var(--accent-yellow); }
+.claude-usage-menu .percent.high { color: var(--accent-red); }
+.claude-usage-menu .date {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 11px;
+    padding-top: 2px;
+}
+
+/* Token history (token_history.enabled) */
+.claude-usage-menu .section .period-toggle { padding-bottom: 10px; }
+.claude-usage-menu .section .period-btn {
+    color: rgba(255, 255, 255, 0.6);
+    background-color: rgba(255, 255, 255, 0.06);
+    border: none;
+    border-radius: 4px;
+    /* No left padding so the first button lines up with the 16px edge; spacing is on the right. */
+    padding: 4px 12px 4px 0;
+    font-size: 12px;
+}
+.claude-usage-menu .section .period-btn.active {
+    color: var(--bg-popup);
+    background-color: var(--accent-cyan);
+    font-weight: 600;
+}
+.claude-usage-menu .section .token-total {
+    color: var(--text-white);
+    font-size: 20px;
+    font-weight: 600;
+    padding: 2px 0 8px 0;
+}
+.claude-usage-menu .section .graph-container { min-height: 60px; }
+
+/* Per-model breakdown (token_history.show_models). The name and total columns are
+   given a min-width so the bar column stretches to fill the remaining space. */
+.claude-usage-menu .section.tokens .model-usage { padding-bottom: 12px; }
+.claude-usage-menu .section.tokens .model-usage .title { color: rgba(255, 255, 255, 0.6); }
+.claude-usage-menu .section.tokens .model-name {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 12px;
+    min-width: 90px;
+}
+.claude-usage-menu .section.tokens .model-total {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 12px;
+    min-width: 48px;
+}
+.claude-usage-menu .section.tokens .model-rows .progress {
+    min-height: 6px;
+    max-height: 6px;
+}
+.claude-usage-menu .section.tokens .model-rows .progress.model-0 .fill { background-color: var(--accent-cyan); }
+.claude-usage-menu .section.tokens .model-rows .progress.model-1 .fill { background-color: #d699b6; }
+.claude-usage-menu .section.tokens .model-rows .progress.model-2 .fill { background-color: var(--text-main); }
+.claude-usage-menu .section.tokens .model-rows .progress.model-3 .fill { background-color: var(--accent-yellow); }
+.claude-usage-menu .section.tokens .model-rows .progress.model-4 .fill { background-color: #e69875; }
+
+/* Open-Meteo weather card (Everforest; solid background so light windows
+   behind the blurred card don't wash out the text) */
+.open-meteo-card {
+    background-color: var(--bg-popup);
+    min-width: 500px;
+}
+.open-meteo-card-today .label {
+    font-family: var(--font-stack);
+    font-size: 13px;
+    color: var(--text-dim);
+}
+.open-meteo-card-today .label.location {
+    font-family: var(--font-stack);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-white);
+}
+.open-meteo-card-today .label.sunrisesunset,
+.open-meteo-card-today .label.sunrisesunset-icon {
+    font-family: var(--font-stack);
+    font-size: 16px;
+    color: var(--accent-yellow);
+}
+.open-meteo-card-day {
+    border: 1px solid var(--bg-widget);
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    padding: 4px;
+    min-width: 70px;
+}
+.open-meteo-card-day.active {
+    background-color: var(--bg-widget);
+}
+.open-meteo-card-day:hover {
+    background-color: var(--bg-hover);
+}
+.open-meteo-card-day .day-name {
+    font-family: var(--font-stack);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-dim);
+}
+.open-meteo-card-day .day-temp-max {
+    font-family: var(--font-stack);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-white);
+}
+.open-meteo-card-day .day-temp-min {
+    font-family: var(--font-stack);
+    font-size: 13px;
+    color: var(--text-main);
+}
+.open-meteo-card .hourly-container {
+    border: none;
+    background-color: transparent;
+    min-height: 120px;
+}
+.open-meteo-card .hourly-data {
+    font-family: var(--font-stack);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+.open-meteo-card .hourly-data.temperature { background-color: var(--accent-yellow); }
+.open-meteo-card .hourly-data.rain { background-color: var(--accent-cyan); }
+.open-meteo-card .hourly-data.snow { background-color: #d3c6aa; }
+.open-meteo-card .hourly-data .hourly-rain-animation {
+    color: rgba(127, 187, 179, 0.4);
+    background-color: transparent;
+}
+.open-meteo-card .hourly-data .hourly-snow-animation {
+    color: rgba(211, 198, 170, 0.6);
+    background-color: transparent;
+}
+.open-meteo-card .hourly-data-buttons {
+    margin-top: 11px;
+    margin-left: 11px;
+}
+.open-meteo-card .hourly-data-button {
+    border-radius: 4px;
+    min-height: 24px;
+    min-width: 24px;
+    max-width: 24px;
+    max-height: 24px;
+    font-size: 14px;
+    color: var(--text-dim);
+    border: 1px solid transparent;
+}
+.open-meteo-card .hourly-data-button.active {
+    color: var(--text-white);
+    background-color: var(--bg-widget);
+}
+.open-meteo-card .search-head {
+    font-family: var(--font-stack);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-white);
+}
+.open-meteo-card .search-description {
+    font-family: var(--font-stack);
+    font-size: 14px;
+    color: var(--text-dim);
+    padding-bottom: 8px;
+}
+.open-meteo-card .search-input {
+    padding: 8px 12px;
+    border: 1px solid var(--bg-widget);
+    border-radius: 6px;
+    background-color: var(--bg-hover);
+    color: var(--text-white);
+    font-family: var(--font-stack);
+    font-size: 14px;
+}
+.open-meteo-card .search-input:focus {
+    border: 1px solid var(--accent-cyan);
+}
+.open-meteo-card .search-results {
+    border: none;
+    border-radius: 6px;
+    background-color: transparent;
+    color: var(--text-main);
+    font-family: var(--font-stack);
+    font-size: 13px;
+}
+.open-meteo-card .search-results::item {
+    padding: 6px;
+}
+.open-meteo-card .search-results::item:hover {
+    background-color: var(--bg-widget);
+}
