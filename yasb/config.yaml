@@ -285,7 +285,7 @@ widgets:
       app_list:
         - {
             icon: "\uf489",
-            launch: "C:\\Users\\Shibo\\AppData\\Local\\Superlogical\\Rex\\rex.exe",
+            launch: "C:\\Users\\Shibo\\AppData\\Local\\Superlogical\\Rex\\rexapp.exe",
           }
         - { icon: "\uf413", launch: "explorer c:\\Users\\Shibo" }
         # - { icon: "\uf0a2", launch: "notification_center" }
